@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>NEONCADE — Retro Arcade</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="cabinet">
+    <div id="marquee">NEONCADE</div>
+    <div id="bezel">
+      <div id="screen">
+        <canvas id="game" width="320" height="240"></canvas>
+        <div id="grille"></div>
+        <div id="scanlines"></div>
+        <div id="flicker"></div>
+        <div id="vignette"></div>
+      </div>
+    </div>
+    <div id="hints">
+      <span><kbd>←→↑↓</kbd>/<kbd>WASD</kbd> Steuerung</span>
+      <span><kbd>A</kbd>/<kbd>Enter</kbd> Bestätigen</span>
+      <span><kbd>P</kbd> Pause</span>
+      <span><kbd>M</kbd> <span id="mute-label">Sound: An</span></span>
+    </div>
+    <div id="touch">
+      <div class="dpad">
+        <button class="tb t-up" data-action="up" aria-label="Hoch">▲</button>
+        <button class="tb t-left" data-action="left" aria-label="Links">◀</button>
+        <button class="tb t-right" data-action="right" aria-label="Rechts">▶</button>
+        <button class="tb t-down" data-action="down" aria-label="Runter">▼</button>
+      </div>
+      <div class="ab">
+        <button class="tb round" data-action="b" aria-label="B">B</button>
+        <button class="tb round" data-action="a" aria-label="A">A</button>
+      </div>
+      <button class="tb pill" data-action="start" aria-label="Start">START</button>
+    </div>
+  </div>
+  <script src="js/util.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/games/snake.js"></script>
+  <script src="js/games/tetris.js"></script>
+  <script src="js/games/breakout.js"></script>
+  <script src="js/games/pong.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
