@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>SKYWARD ISLES — NEONCADE</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="world.css">
+</head>
+<body>
+  <div id="cabinet">
+    <div id="marquee">SKYWARD ISLES</div>
+    <a id="back" href="index.html">◄ NEONCADE</a>
+    <div id="bezel">
+      <div id="screen">
+        <canvas id="game"></canvas>
+        <div id="hud">
+          <div id="hud-left">
+            <div id="hud-count">◆ 0/7</div>
+            <div id="hud-timer">0:00</div>
+            <div id="compass">
+              <span id="compass-arrow">▲</span>
+              <span id="compass-dist"></span>
+            </div>
+          </div>
+          <canvas id="minimap" width="148" height="148"></canvas>
+          <div id="toast"></div>
+          <div id="glide-fx"></div>
+        </div>
+        <div id="grille"></div>
+        <div id="scanlines"></div>
+        <div id="flicker"></div>
+        <div id="vignette"></div>
+        <div id="boot" class="overlay">
+          <div class="panel">
+            <div class="title">SKYWARD<br>ISLES</div>
+            <div class="subtitle">Open-World-Erkundung<br>Sammle alle 7 Kristalle</div>
+            <div class="controls">
+              <span><kbd>WASD</kbd>/<kbd>↑↓←→</kbd> Bewegen</span>
+              <span><kbd>Maus</kbd> Kamera · <kbd>Rad</kbd> Zoom</span>
+              <span><kbd>Leertaste</kbd> Springen — halten: Gleiten</span>
+              <span><kbd>Shift</kbd> Sprint · <kbd>P</kbd> Pause · <kbd>M</kbd> Ton</span>
+            </div>
+            <div class="prompt blink">ENTER ODER TIPPEN ZUM STARTEN</div>
+          </div>
+        </div>
+        <div id="pause" class="overlay hidden">
+          <div class="panel">
+            <div class="title">PAUSE</div>
+            <div class="prompt blink">P / ENTER — WEITER</div>
+          </div>
+        </div>
+        <div id="win" class="overlay hidden">
+          <div class="panel">
+            <div class="title">ALLE KRISTALLE!</div>
+            <div class="subtitle" id="win-time"></div>
+            <div class="subtitle" id="win-best"></div>
+            <div class="prompt blink">ENTER — NEUE RUNDE</div>
+          </div>
+        </div>
+        <div id="webgl-error" class="overlay">
+          <div class="panel">
+            <div class="subtitle">WebGL2 wird von diesem Browser<br>nicht unterstützt.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="touch">
+      <div class="dpad">
+        <button class="tb t-up" data-action="up" aria-label="Hoch">▲</button>
+        <button class="tb t-left" data-action="left" aria-label="Links">◀</button>
+        <button class="tb t-right" data-action="right" aria-label="Rechts">▶</button>
+        <button class="tb t-down" data-action="down" aria-label="Runter">▼</button>
+      </div>
+      <div class="ab">
+        <button class="tb round" data-action="b" aria-label="B">B</button>
+        <button class="tb round" data-action="a" aria-label="A">A</button>
+      </div>
+      <button class="tb pill" data-action="start" aria-label="Start">START</button>
+    </div>
+  </div>
+  <script src="js/util.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/world/noise.js"></script>
+  <script src="js/world/gl.js"></script>
+  <script src="js/world/main.js"></script>
+</body>
+</html>
