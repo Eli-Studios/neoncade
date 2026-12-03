@@ -50,7 +50,7 @@ Eine eigenständige 3D-Erkundungswelt als Zusatzseite außerhalb des Arcade-Shel
 - **Tag/Nacht-Zyklus** — Sonnen-/Mondstand, Dämmerungs-Paletten, Glühwürmchen und leuchtende Kristall-Lichtsäulen bei Nacht
 - **Gameplay** — 7 Kristalle sammeln (Wegweiler-Kompass + Minimap), Springen, **Gleiten** (Leertaste in der Luft halten), Schwimmen, Sprint
 - **Renderer** — handgeschriebenes WebGL2 (`js/world/gl.js`): eigene Mat4-Mathematik, Flat-Shading per Fragment-Derivatives, Instancing für Bäume/Steine/Wolken, Punkt-Partikel, Sky-Shader mit prozeduralen Wolken und Sternen — ganz ohne Abhängigkeiten
-- **Steuerung** — WASD/Pfeile, Maus ziehen (Kamera), Rad (Zoom), Leertaste (Sprung/Gleiten), Shift (Sprint), P (Pause), M (Ton), C (CRT aus/an); Gamepad und Touch-D-Pad wie im Arcade-Teil
+- **Steuerung** — WASD/Pfeile, Maus ziehen oder Q/E (Kamera), Rad (Zoom), Leertaste (Sprung/Gleiten), Shift (Sprint), P (Pause), M (Ton), C (CRT aus/an); Gamepad (linker Stick laufen, rechter Stick Kamera) und Touch-D-Pad wie im Arcade-Teil
 
 ```
 world.html          Standalone-Seite: Bezel, HUD, Overlays, Touch-Controls

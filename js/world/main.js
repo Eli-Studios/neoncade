@@ -568,6 +568,17 @@
       while (d < -Math.PI) d += Math.PI * 2;
       cam.yaw += d * (1 - Math.exp(-1.6 * dt));
     }
+    if (keyTurn.left) cam.yaw += 2.4 * dt;
+    if (keyTurn.right) cam.yaw -= 2.4 * dt;
+    if (navigator.getGamepads) {
+      const pad = navigator.getGamepads()[0];
+      if (pad) {
+        const ax = pad.axes[2] || 0;
+        const ay = pad.axes[3] || 0;
+        if (Math.abs(ax) > 0.18) cam.yaw -= ax * 3.2 * dt;
+        if (Math.abs(ay) > 0.18) cam.pitch += ay * 2.2 * dt;
+      }
+    }
     cam.dragTimer = Math.max(0, cam.dragTimer - dt);
     cam.pitch = Math.max(-0.12, Math.min(1.15, cam.pitch));
     cam.dist = lerp(cam.dist, cam.targetDist || 8.5, 1 - Math.exp(-8 * dt));
@@ -951,8 +962,11 @@
   }
 
   let shiftDown = false;
+  const keyTurn = { left: false, right: false };
   window.addEventListener('keydown', (e) => {
     if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') shiftDown = true;
+    if (e.code === 'KeyQ') keyTurn.left = true;
+    if (e.code === 'KeyE') keyTurn.right = true;
     if (e.code === 'KeyM') {
       A.setMuted(!A.muted);
       showToast(A.muted ? 'TON AUS' : 'TON AN');
@@ -963,21 +977,26 @@
   });
   window.addEventListener('keyup', (e) => {
     if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') shiftDown = false;
+    if (e.code === 'KeyQ') keyTurn.left = false;
+    if (e.code === 'KeyE') keyTurn.right = false;
   });
 
+  let dragPrev = null;
   canvas.addEventListener('pointerdown', (e) => {
     if (state.mode === 'boot') { startGame(); return; }
     if (state.mode !== 'play') return;
     cam.drag = true;
+    dragPrev = [e.clientX, e.clientY];
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove', (e) => {
-    if (!cam.drag) return;
-    cam.yaw += e.movementX * 0.0045;
-    cam.pitch += e.movementY * 0.0045;
+    if (!cam.drag || !dragPrev) return;
+    cam.yaw -= (e.clientX - dragPrev[0]) * 0.0045;
+    cam.pitch += (e.clientY - dragPrev[1]) * 0.0045;
+    dragPrev = [e.clientX, e.clientY];
     cam.dragTimer = 1.5;
   });
-  const endDrag = () => { cam.drag = false; };
+  const endDrag = () => { cam.drag = false; dragPrev = null; };
   canvas.addEventListener('pointerup', endDrag);
   canvas.addEventListener('pointercancel', endDrag);
   canvas.addEventListener('wheel', (e) => {
